@@ -84,6 +84,7 @@ public class CommentServiceImpl implements CommentService {
             throw new RuntimeException("Комментарий не относится к этому объявлению");
         }
 
+        // Проверка ПРАВ: только автор комментария
         if (!entity.getAuthor().getEmail().equals(email)) {
             throw new RuntimeException("Нет прав на редактирование этого комментария");
         }
@@ -107,6 +108,7 @@ public class CommentServiceImpl implements CommentService {
             throw new RuntimeException("Комментарий не относится к этому объявлению");
         }
 
+        // Проверка ПРАВ: автор комментария, автор объявления или админ
         boolean isCommentAuthor = entity.getAuthor().getEmail().equals(email);
         boolean isAdAuthor = entity.getAd().getAuthor().getEmail().equals(email);
         boolean isAdmin = entity.getAuthor().getRole().name().equals("ADMIN");

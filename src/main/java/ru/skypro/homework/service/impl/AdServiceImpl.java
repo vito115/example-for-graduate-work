@@ -114,6 +114,7 @@ public class AdServiceImpl implements AdService {
         AdEntity entity = adRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Объявление не найдено"));
 
+        // Проверка ПРАВ: только автор
         if (!entity.getAuthor().getEmail().equals(email)) {
             throw new RuntimeException("Нет прав на редактирование этого объявления");
         }
@@ -135,6 +136,7 @@ public class AdServiceImpl implements AdService {
         AdEntity entity = adRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Объявление не найдено"));
 
+        // Проверка ПРАВ: автор или админ
         boolean isAuthor = entity.getAuthor().getEmail().equals(email);
         boolean isAdmin = entity.getAuthor().getRole().name().equals("ADMIN");
 
@@ -153,6 +155,7 @@ public class AdServiceImpl implements AdService {
         AdEntity entity = adRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Объявление не найдено"));
 
+        // Проверка ПРАВ: только автор
         if (!entity.getAuthor().getEmail().equals(email)) {
             throw new RuntimeException("Нет прав на изменение картинки");
         }
