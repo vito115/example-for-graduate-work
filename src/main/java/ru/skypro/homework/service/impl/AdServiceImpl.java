@@ -136,15 +136,24 @@ public class AdServiceImpl implements AdService {
         AdEntity entity = adRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Объявление не найдено"));
 
+        UserEntity currentUser = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Пользователь не найден"));
+
         // Проверка ПРАВ: автор или админ
         boolean isAuthor = entity.getAuthor().getEmail().equals(email);
-        boolean isAdmin = entity.getAuthor().getRole().name().equals("ADMIN");
+        boolean isAdmin = currentUser.getRole().name().equals("ADMIN");
+
+        log.info("Автор объявления: {}", entity.getAuthor().getEmail());
+        log.info("Роль автора: {}", entity.getAuthor().getRole());
+        log.info("Текущий пользователь: {}, роль: {}", email, currentUser.getRole());
+        log.info("isAuthor: {}, isAdmin: {}", isAuthor, isAdmin);
 
         if (!isAuthor && !isAdmin) {
             throw new RuntimeException("Нет прав на удаление этого объявления");
         }
 
         adRepository.deleteById(id);
+        log.info("Объявление {} удалено", id);
     }
 
     @Override
@@ -173,5 +182,12 @@ public class AdServiceImpl implements AdService {
             log.error("Ошибка при сохранении картинки", e);
             throw new RuntimeException("Не удалось сохранить изображение");
         }
+    }
+
+    @Override
+    public String getAdImagePath(Integer id) {
+        AdEntity entity = adRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Объявление не найдено"));
+        return entity.getImage();
     }
 }

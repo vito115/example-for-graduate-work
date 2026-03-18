@@ -47,4 +47,10 @@ public class FileServiceImpl implements FileService {
             log.error("Ошибка при удалении файла: {}", e.getMessage());
         }
     }
+
+    @Override
+    public byte[] getImage(String path) throws IOException {
+        Path filePath = Paths.get(imagePath, path);
+        return Files.readAllBytes(filePath);
+    }
 }

@@ -108,15 +108,25 @@ public class CommentServiceImpl implements CommentService {
             throw new RuntimeException("Комментарий не относится к этому объявлению");
         }
 
+        UserEntity currentUser = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Пользователь не найден"));
+
         // Проверка ПРАВ: автор комментария, автор объявления или админ
         boolean isCommentAuthor = entity.getAuthor().getEmail().equals(email);
         boolean isAdAuthor = entity.getAd().getAuthor().getEmail().equals(email);
-        boolean isAdmin = entity.getAuthor().getRole().name().equals("ADMIN");
+        boolean isAdmin = currentUser.getRole().name().equals("ADMIN");
+
+        log.info("Автор комментария: {}", entity.getAuthor().getEmail());
+        log.info("Автор объявления: {}", entity.getAd().getAuthor().getEmail());
+        log.info("Текущий пользователь: {}, роль: {}", email, currentUser.getRole());
+        log.info("isCommentAuthor: {}, isAdAuthor: {}, isAdmin: {}",
+                isCommentAuthor, isAdAuthor, isAdmin);
 
         if (!isCommentAuthor && !isAdAuthor && !isAdmin) {
             throw new RuntimeException("Нет прав на удаление этого комментария");
         }
 
         commentRepository.deleteById(commentId);
+        log.info("Комментарий {} удален", commentId);
     }
 }

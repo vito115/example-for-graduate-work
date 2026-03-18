@@ -10,4 +10,6 @@ public interface FileService {
     String saveImage(MultipartFile file, String subDir) throws IOException;
 
     void deleteImage(String filePath);
+
+    byte[] getImage(String path) throws IOException;
 }

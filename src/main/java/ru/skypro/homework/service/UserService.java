@@ -16,4 +16,6 @@ public interface UserService {
     void updateUserImage(String email, MultipartFile image);
 
     void setPassword(String email, NewPassword newPassword);
+
+    String getUserImagePath(Integer id);
 }

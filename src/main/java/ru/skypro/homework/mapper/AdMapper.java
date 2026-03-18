@@ -18,7 +18,7 @@ public class AdMapper {
         }
         Ad dto = new Ad();
         dto.setAuthor(entity.getAuthor().getId());
-        dto.setImage(entity.getImage());
+        dto.setImage("/ads/" + entity.getPk() + "/image");
         dto.setPk(entity.getPk());
         dto.setPrice(entity.getPrice());
         dto.setTitle(entity.getTitle());
@@ -35,7 +35,7 @@ public class AdMapper {
         dto.setAuthorLastName(entity.getAuthor().getLastName());
         dto.setDescription(entity.getDescription());
         dto.setEmail(entity.getAuthor().getEmail());
-        dto.setImage(entity.getImage());
+        dto.setImage("/ads/" + entity.getPk() + "/image");
         dto.setPhone(entity.getAuthor().getPhone());
         dto.setPrice(entity.getPrice());
         dto.setTitle(entity.getTitle());

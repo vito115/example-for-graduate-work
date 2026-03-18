@@ -18,7 +18,7 @@ public class UserMapper {
         dto.setLastName(entity.getLastName());
         dto.setPhone(entity.getPhone());
         dto.setRole(entity.getRole());
-        dto.setImage(entity.getImage());
+        dto.setImage("/users/" + entity.getId() + "/image");
         return dto;
     }
 

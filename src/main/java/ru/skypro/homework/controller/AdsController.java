@@ -13,6 +13,9 @@ import ru.skypro.homework.dto.Ads;
 import ru.skypro.homework.dto.CreateOrUpdateAd;
 import ru.skypro.homework.dto.ExtendedAd;
 import ru.skypro.homework.service.AdService;
+import ru.skypro.homework.service.FileService;
+
+import java.io.IOException;
 
 @Slf4j
 @CrossOrigin(value = "http://localhost:3000")
@@ -22,6 +25,7 @@ import ru.skypro.homework.service.AdService;
 public class AdsController {
 
     private final AdService adService;
+    private final FileService fileService;
 
     @GetMapping
     public ResponseEntity<Ads> getAllAds() {
@@ -80,6 +84,28 @@ public class AdsController {
         return ResponseEntity.ok(ads);
     }
 
+    @GetMapping(value = "/{id}/image", produces = {MediaType.IMAGE_PNG_VALUE, MediaType.IMAGE_JPEG_VALUE})
+    public ResponseEntity<byte[]> getAdImage(@PathVariable Integer id) {
+        log.info("Запрос картинки объявления id: {}", id);
+
+        try {
+            String imagePath = adService.getAdImagePath(id);
+            log.info("Физический путь к картинке: {}", imagePath);
+
+        if (imagePath == null) {
+            log.warn("У объявления {} нет картинки", id);
+            return ResponseEntity.notFound().build();
+        }
+            byte[] image = fileService.getImage(imagePath);
+            return ResponseEntity.ok(image);
+
+        } catch (IOException e) {
+            log.error("Ошибка загрузки картинки объявления {}: {}", id, e.getMessage());
+
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
     @PatchMapping(value = "/{id}/image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<byte[]> updateImage(
             @PathVariable Integer id,
@@ -91,4 +117,5 @@ public class AdsController {
         adService.updateAdImage(id, email, image);
         return ResponseEntity.ok(new byte[0]);
     }
+
 }

@@ -97,6 +97,13 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public String getUserImagePath(Integer id) {
+        UserEntity entity = userRepository.findById(id)
+                .orElseThrow(() -> new UsernameNotFoundException("Пользователь не найден"));
+        return entity.getImage();
+    }
+
+    @Override
     @Transactional
     public void setPassword(String email, NewPassword newPassword) {
         log.info("Смена пароля для пользователя: {}", email);

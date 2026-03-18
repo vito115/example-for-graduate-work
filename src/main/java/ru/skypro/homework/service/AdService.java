@@ -21,4 +21,6 @@ public interface AdService {
     void deleteAd(Integer id, String email);
 
     void updateAdImage(Integer id, String email, MultipartFile image);
+
+    String getAdImagePath(Integer id);
 }
