@@ -27,29 +27,23 @@ Backend-часть для сайта-агрегатора объявлений. 
 
 ### Настройка и запуск бэкенда
 1. Клонировать репозиторий:
-
+   ```bash
    git clone https://github.com/vito115/example-for-graduate-work.git
 
-
 2. Создать базу данных в PostgreSQL:
-
-
-    CREATE DATABASE ads_db;
-
-
+   ```sql
+   CREATE DATABASE ads_db;
+   
 3. Настроить подключение в application.properties:
 
-
-    spring.datasource.url=jdbc:postgresql://localhost:5432/ads_db
-    spring.datasource.username=postgres
-    spring.datasource.password=gelhen05
-    spring.datasource.driver-class-name=org.postgresql.Driver
+       spring.datasource.url=jdbc:postgresql://localhost:5432/ads_db
+       spring.datasource.username=postgres
+       spring.datasource.password=gelhen05
+       spring.datasource.driver-class-name=org.postgresql.Driver
 
 4. Запустить приложение:
-
-
-    ./mvnw spring-boot:run
-
+   ```bash
+   ./mvnw spring-boot:run
 
 или через IDEA: 
 
