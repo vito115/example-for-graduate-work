@@ -6,6 +6,10 @@ import ru.skypro.homework.dto.Role;
 
 import javax.persistence.*;
 
+/**
+ * Сущность пользователя.
+ * Хранит учетные данные и персональную информацию пользователя.
+ */
 @Entity
 @Table(name = "users")
 @Data
@@ -23,8 +27,8 @@ public class UserEntity {
     private String phone;
 
     @Enumerated(EnumType.STRING)
-    private Role role;
+    private Role role;              // роль (USER или ADMIN)
 
-    private String image;
+    private String image;           // путь к аватару
 
 }

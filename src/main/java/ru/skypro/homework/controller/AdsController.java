@@ -22,11 +22,20 @@ import java.io.IOException;
 @RestController
 @RequestMapping("/ads")
 @RequiredArgsConstructor
+/**
+ * Контроллер для работы с объявлениями.
+ * Обрабатывает запросы на создание, просмотр, обновление и удаление объявлений,
+ * а также загрузку и получение изображений.
+ */
 public class AdsController {
 
     private final AdService adService;
     private final FileService fileService;
 
+    /**
+     * Получает список всех объявлений.
+     * Доступно без авторизации.
+     */
     @GetMapping
     public ResponseEntity<Ads> getAllAds() {
         log.info("Запрос на получение всех объявлений");
@@ -35,6 +44,11 @@ public class AdsController {
         return ResponseEntity.ok(ads);
     }
 
+    /**
+     * Создает новое объявление.
+     * Принимает данные объявления и изображение.
+     * Доступно только авторизованным пользователям.
+     */
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Ad> addAd(
             @RequestPart("properties") CreateOrUpdateAd properties,
@@ -46,6 +60,10 @@ public class AdsController {
         return ResponseEntity.status(HttpStatus.CREATED).body(ad);
     }
 
+    /**
+     * Получает детальную информацию об объявлении по ID.
+     * Доступно без авторизации.
+     */
     @GetMapping("/{id}")
     public ResponseEntity<ExtendedAd> getAd(@PathVariable Integer id) {
         log.info("Запрос объявления по id: {}", id);
@@ -54,6 +72,10 @@ public class AdsController {
         return ResponseEntity.ok(ad);
     }
 
+    /**
+     * Удаляет объявление.
+     * Доступно автору объявления или администратору.
+     */
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteAd(@PathVariable Integer id,
                                       Authentication authentication) {
@@ -64,6 +86,10 @@ public class AdsController {
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
+    /**
+     * Обновляет существующее объявление.
+     * Доступно только автору объявления.
+     */
     @PatchMapping("/{id}")
     public ResponseEntity<Ad> updateAd(@PathVariable Integer id,
                                        @RequestBody CreateOrUpdateAd ad,
@@ -75,6 +101,10 @@ public class AdsController {
         return ResponseEntity.ok(updatedAd);
     }
 
+    /**
+     * Получает объявления текущего пользователя.
+     * Доступно только авторизованным пользователям.
+     */
     @GetMapping("/me")
     public ResponseEntity<Ads> getAdsMe(Authentication authentication) {
         String email = authentication.getName();
@@ -84,6 +114,10 @@ public class AdsController {
         return ResponseEntity.ok(ads);
     }
 
+    /**
+     * Получает изображение объявления по ID.
+     * Возвращает картинку для отображения на фронтенде.
+     */
     @GetMapping(value = "/{id}/image", produces = {MediaType.IMAGE_PNG_VALUE, MediaType.IMAGE_JPEG_VALUE})
     public ResponseEntity<byte[]> getAdImage(@PathVariable Integer id) {
         log.info("Запрос картинки объявления id: {}", id);
@@ -106,6 +140,10 @@ public class AdsController {
         }
     }
 
+    /**
+     * Обновляет изображение объявления.
+     * Доступно только автору объявления.
+     */
     @PatchMapping(value = "/{id}/image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<byte[]> updateImage(
             @PathVariable Integer id,
@@ -117,5 +155,4 @@ public class AdsController {
         adService.updateAdImage(id, email, image);
         return ResponseEntity.ok(new byte[0]);
     }
-
 }

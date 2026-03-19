@@ -4,9 +4,16 @@ import org.springframework.stereotype.Component;
 import ru.skypro.homework.dto.User;
 import ru.skypro.homework.entity.UserEntity;
 
+/**
+ * Маппер для преобразования между UserEntity и User DTO.
+ */
 @Component
 public class UserMapper {
 
+    /**
+     * Преобразует сущность в DTO.
+     * Формирует URL для получения аватара.
+     */
     public User toDto(UserEntity entity) {
         if (entity == null) {
             return null;
@@ -22,6 +29,9 @@ public class UserMapper {
         return dto;
     }
 
+    /**
+     * Преобразует DTO в сущность для сохранения в БД.
+     */
     public UserEntity toEntity(User dto) {
         if (dto == null) {
             return null;

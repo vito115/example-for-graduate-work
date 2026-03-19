@@ -6,12 +6,18 @@ import ru.skypro.homework.dto.Ad;
 import ru.skypro.homework.dto.ExtendedAd;
 import ru.skypro.homework.entity.AdEntity;
 
+/**
+ * Маппер для преобразования между AdEntity и DTO.
+ */
 @Component
 @RequiredArgsConstructor
 public class AdMapper {
 
     private final UserMapper userMapper;
 
+    /**
+     * Преобразует сущность в базовое DTO для списков.
+     */
     public Ad toDto(AdEntity entity) {
         if (entity == null) {
             return null;
@@ -25,6 +31,9 @@ public class AdMapper {
         return dto;
     }
 
+    /**
+     * Преобразует сущность в расширенное DTO для детального просмотра.
+     */
     public ExtendedAd toExtendedDto(AdEntity entity) {
         if (entity == null) {
             return null;
@@ -42,6 +51,9 @@ public class AdMapper {
         return dto;
     }
 
+    /**
+     * Преобразует DTO в сущность для сохранения в БД.
+     */
     public AdEntity toEntity(Ad dto) {
         if (dto == null) {
             return null;

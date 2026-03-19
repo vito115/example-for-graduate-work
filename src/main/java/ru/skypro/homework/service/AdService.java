@@ -6,6 +6,9 @@ import ru.skypro.homework.dto.Ads;
 import ru.skypro.homework.dto.CreateOrUpdateAd;
 import ru.skypro.homework.dto.ExtendedAd;
 
+/**
+ * Сервис для работы с объявлениями.
+ */
 public interface AdService {
 
     Ads getAllAds();

@@ -5,6 +5,9 @@ import ru.skypro.homework.entity.UserEntity;
 
 import java.util.Optional;
 
+/**
+ * Репозиторий для работы с пользователями.
+ */
 public interface UserRepository extends JpaRepository<UserEntity, Integer> {
 
     Optional<UserEntity> findByEmail(String email);

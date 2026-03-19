@@ -6,6 +6,10 @@ import org.hibernate.annotations.CreationTimestamp;
 import javax.persistence.*;
 import java.time.LocalDateTime;
 
+/**
+ * Сущность комментария.
+ * Хранит текст комментария, автора и ссылку на объявление.
+ */
 @Entity
 @Table(name = "comments")
 @Data
@@ -22,10 +26,10 @@ public class CommentEntity {
 
     @ManyToOne
     @JoinColumn(name = "ad_id")
-    private AdEntity ad;
+    private AdEntity ad;        // объявление, к которому относится комментарий
 
     private String text;
 
     @CreationTimestamp
-    private LocalDateTime createdAt;
+    private LocalDateTime createdAt;    // дата и время создания (заполняется автоматически)
 }

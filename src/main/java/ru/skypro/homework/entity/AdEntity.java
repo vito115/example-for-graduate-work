@@ -5,6 +5,10 @@ import lombok.NoArgsConstructor;
 
 import javax.persistence.*;
 
+/**
+ * Сущность объявления.
+ * Хранит информацию об объявлении и ссылку на автора.
+ */
 @Entity
 @Table(name = "ads")
 @Data
@@ -13,14 +17,14 @@ public class AdEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer pk;
+    private Integer pk;                 // ID объявления
 
     @ManyToOne
     @JoinColumn(name = "author_id")
-    private UserEntity author;
+    private UserEntity author;          // автор объявления
 
-    private String title;
-    private String description;
-    private Integer price;
-    private String image;
+    private String title;               // заголовок
+    private String description;         // описание
+    private Integer price;              // цена
+    private String image;               // путь к картинке
 }

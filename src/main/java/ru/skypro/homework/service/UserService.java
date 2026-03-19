@@ -5,6 +5,9 @@ import ru.skypro.homework.dto.NewPassword;
 import ru.skypro.homework.dto.UpdateUser;
 import ru.skypro.homework.dto.User;
 
+/**
+ * Сервис для работы с пользователями.
+ */
 public interface UserService {
 
     User getUserById(Integer id);

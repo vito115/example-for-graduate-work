@@ -15,10 +15,18 @@ import ru.skypro.homework.service.CommentService;
 @RestController
 @RequestMapping("/ads")
 @RequiredArgsConstructor
+/**
+ * Контроллер для работы с комментариями к объявлениям.
+ * Обрабатывает запросы на создание, просмотр, обновление и удаление комментариев.
+ */
 public class CommentController {
 
     private final CommentService commentService;
 
+    /**
+     * Получает список всех комментариев к объявлению.
+     * Доступно без авторизации.
+     */
     @GetMapping("/{adId}/comments")
     public ResponseEntity<Comments> getComments(@PathVariable Integer adId) {
         log.info("Запрос комментариев для объявления id: {}", adId);
@@ -27,6 +35,10 @@ public class CommentController {
         return ResponseEntity.ok(comments);
     }
 
+    /**
+     * Добавляет новый комментарий к объявлению.
+     * Доступно только авторизованным пользователям.
+     */
     @PostMapping("/{adId}/comments")
     public ResponseEntity<Comment> addComment(
             @PathVariable Integer adId,
@@ -39,6 +51,10 @@ public class CommentController {
         return ResponseEntity.ok(newComment);
     }
 
+    /**
+     * Удаляет комментарий.
+     * Доступно автору комментария, автору объявления или администратору.
+     */
     @DeleteMapping("/{adId}/comments/{commentId}")
     public ResponseEntity<?> deleteComment(
             @PathVariable Integer adId,
@@ -51,6 +67,10 @@ public class CommentController {
         return ResponseEntity.ok().build();
     }
 
+    /**
+     * Обновляет существующий комментарий.
+     * Доступно только автору комментария.
+     */
     @PatchMapping("/{adId}/comments/{commentId}")
     public ResponseEntity<Comment> updateComment(
             @PathVariable Integer adId,

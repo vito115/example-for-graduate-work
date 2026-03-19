@@ -21,11 +21,20 @@ import java.io.IOException;
 @RestController
 @RequestMapping("/users")
 @RequiredArgsConstructor
+/**
+ * Контроллер для работы с пользователями.
+ * Обрабатывает запросы на получение, обновление профиля,
+ * смену пароля и загрузку аватара.
+ */
 public class UserController {
 
     private final UserService userService;
     private final FileService fileService;
 
+    /**
+     * Смена пароля текущего пользователя.
+     * Проверяет текущий пароль и устанавливает новый.
+     */
     @PostMapping("/set_password")
     public ResponseEntity<?> setPassword(@RequestBody NewPassword newPassword,
                                          Authentication authentication) {
@@ -35,6 +44,9 @@ public class UserController {
         return ResponseEntity.ok().build();
     }
 
+    /**
+     * Получает информацию о текущем пользователе.
+     */
     @GetMapping("/me")
     public ResponseEntity<User> getUser(Authentication authentication) {
         String email = authentication.getName();
@@ -44,6 +56,10 @@ public class UserController {
         return ResponseEntity.ok(user);
     }
 
+    /**
+     * Обновляет данные текущего пользователя.
+     * Можно изменить имя, фамилию и телефон.
+     */
     @PatchMapping("/me")
     public ResponseEntity<UpdateUser> updateUser(@RequestBody UpdateUser updateUser,
                                                  Authentication authentication) {
@@ -54,6 +70,10 @@ public class UserController {
         return ResponseEntity.ok(updatedUser);
     }
 
+    /**
+     * Обновляет аватар текущего пользователя.
+     * Принимает файл изображения в формате multipart/form-data.
+     */
     @PatchMapping(value = "/me/image", consumes = "multipart/form-data")
     public ResponseEntity<?> updateUserImage(@RequestParam("image") MultipartFile image,
                                              Authentication authentication) {
@@ -64,6 +84,10 @@ public class UserController {
         return ResponseEntity.ok().build();
     }
 
+    /**
+     * Получает аватар пользователя по его ID.
+     * Возвращает изображение для отображения на фронтенде.
+     */
     @GetMapping(value = "/{id}/image", produces = {MediaType.IMAGE_PNG_VALUE, MediaType.IMAGE_JPEG_VALUE})
     public ResponseEntity<byte[]> getUserImage(@PathVariable Integer id) {
         log.info("Запрос аватара пользователя id: {}", id);

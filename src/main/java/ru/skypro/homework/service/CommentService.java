@@ -4,6 +4,9 @@ import ru.skypro.homework.dto.Comment;
 import ru.skypro.homework.dto.Comments;
 import ru.skypro.homework.dto.CreateOrUpdateComment;
 
+/**
+ * Сервис для работы с комментариями.
+ */
 public interface CommentService {
 
     Comments getCommentsByAdId(Integer adId);

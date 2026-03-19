@@ -7,9 +7,16 @@ import ru.skypro.homework.entity.CommentEntity;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 
+/**
+ * Маппер для преобразования между CommentEntity и Comment DTO.
+ */
 @Component
 public class CommentMapper {
 
+    /**
+     * Преобразует сущность в DTO.
+     * Дата создания конвертируется в миллисекунды.
+     */
     public Comment toDto(CommentEntity entity) {
         if (entity == null) {
             return null;
@@ -24,6 +31,9 @@ public class CommentMapper {
         return dto;
     }
 
+    /**
+     * Преобразует DTO в сущность для сохранения в БД.
+     */
     public CommentEntity toEntity(Comment dto) {
         if (dto == null) {
             return null;
@@ -34,6 +44,10 @@ public class CommentMapper {
         return entity;
     }
 
+    /**
+     * Конвертирует LocalDateTime в миллисекунды.
+     * Используется для передачи даты на фронтенд.
+     */
     private Long toMillis(LocalDateTime dateTime) {
         if (dateTime == null) {
             return null;
