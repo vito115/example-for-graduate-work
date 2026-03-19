@@ -58,8 +58,7 @@ Backend-часть для сайта-агрегатора объявлений. 
     http://localhost:3000
 
 ## 📚 Документация API
-- Swagger UI: http://localhost:8080/swagger-ui.html
-- OpenAPI спецификация: http://localhost:8080/v3/api-docs
+- OpenAPI спецификация: http://localhost:8080/ads
 
 ## 🎯 Функционал
 
