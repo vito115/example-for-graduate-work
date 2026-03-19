@@ -10,9 +10,18 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
+/**
+ * Фильтр для поддержки CORS при Basic-аутентификации.
+ * Добавляет заголовок Access-Control-Allow-Credentials к каждому ответу,
+ * чтобы фронтенд мог отправлять запросы с учетными данными.
+ */
 @Component
 public class BasicAuthCorsFilter extends OncePerRequestFilter {
 
+    /**
+     * Добавляет заголовок, разрешающий передачу учетных данных,
+     * и пропускает запрос дальше по цепочке фильтров.
+     */
     @Override
     protected void doFilterInternal(HttpServletRequest httpServletRequest,
                                     HttpServletResponse httpServletResponse,

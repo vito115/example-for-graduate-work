@@ -2,6 +2,9 @@ package ru.skypro.homework.service;
 
 import ru.skypro.homework.dto.Register;
 
+/**
+ * Сервис для аутентификации и регистрации пользователей.
+ */
 public interface AuthService {
     boolean login(String userName, String password);
 

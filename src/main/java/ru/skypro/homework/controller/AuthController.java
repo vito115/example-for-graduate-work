@@ -16,10 +16,18 @@ import ru.skypro.homework.service.AuthService;
 @CrossOrigin(value = "http://localhost:3000")
 @RestController
 @RequiredArgsConstructor
+/**
+ * Контроллер для аутентификации пользователей.
+ * Обрабатывает запросы на вход и регистрацию.
+ */
 public class AuthController {
 
     private final AuthService authService;
 
+    /**
+     * Аутентификация пользователя.
+     * Проверяет логин и пароль, при успехе возвращает 200 OK.
+     */
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Login login) {
         if (authService.login(login.getUsername(), login.getPassword())) {
@@ -29,6 +37,10 @@ public class AuthController {
         }
     }
 
+    /**
+     * Регистрация нового пользователя.
+     * Создает учетную запись, при успехе возвращает 201 Created.
+     */
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody Register register) {
         if (authService.register(register)) {
